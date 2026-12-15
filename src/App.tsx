@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import {
   AlertCircle, Archive, CalendarDays, Check, CheckCheck, ChevronDown,
-  Circle, Clock3, Command, Folder, Inbox, LayoutGrid, ListTodo, MoreHorizontal,
-  Plus, Search, Settings2, SlidersHorizontal, Sparkles, Star, Trash2, X,
+  Circle, Clock3, Folder, Inbox, ListTodo, MoreHorizontal,
+  Plus, Search, Settings2, SlidersHorizontal, Sparkles, Trash2, X,
 } from "lucide-react";
 
 type Priority = "low" | "medium" | "high";
@@ -73,8 +73,9 @@ function App() {
     event.preventDefault();
     if (!draft.title.trim()) return;
     try {
-      if (editing) await invoke("update_task", { id:editing.id, ...draft, dueDate:draft.due_date || null });
-      else await invoke("create_task", { ...draft, dueDate:draft.due_date || null });
+      const payload = { title:draft.title, description:draft.description, priority:draft.priority, project:draft.project, dueDate:draft.due_date || null };
+      if (editing) await invoke("update_task", { id:editing.id, ...payload });
+      else await invoke("create_task", payload);
       setShowComposer(false); setEditing(null); await refresh();
     } catch { setError("Your change couldn't be saved. Please try again."); }
   };
