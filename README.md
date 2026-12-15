@@ -1,72 +1,101 @@
-# Task Manager
+# Taskflow
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Stable-green?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/GUI-Tkinter-yellow?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/License-MIT-orange?style=for-the-badge" />
-</p>
+A modern, offline-first desktop task manager. Taskflow is a complete rebuild of the original Tkinter project using **Tauri 2, React, TypeScript, Rust and SQLite**.
 
-A clean and simple **Task Manager** built with **Python + Tkinter**, featuring:
+![Taskflow](https://img.shields.io/badge/Desktop-Tauri%202-24C8A7?style=flat-square)
+![React](https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=flat-square)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square)
+![Rust](https://img.shields.io/badge/Backend-Rust-DEA584?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-- Add, complete, and delete tasks  
-- Automatic timestamp tracking  
-- JSON-based persistent storage  
-- Custom icon (window + taskbar)  
-- One-click EXE build (no console window)  
+## What changed
 
----
+The original Python/Tkinter interface has been replaced with a modern desktop architecture. Taskflow uses the operating system's native webview through Tauri rather than bundling a full browser runtime. Tasks are stored in a local SQLite database and remain available offline.
 
 ## Features
 
-- Easy-to-use GUI  
-- Tasks saved automatically in `tasks.json`  
-- Custom icon in `assets/task_icon.ico`  
-- Fully compatible with PyInstaller  
-- Clean project structure for GitHub  
+- Clean desktop interface with a focused workspace layout
+- Create, edit, complete and delete tasks
+- Task descriptions, due dates, priorities and project labels
+- Inbox, Today, Upcoming and Completed views
+- Search across task titles, descriptions and projects
+- Priority filtering and overdue indicators
+- Overview cards for open, due-today and completed tasks
+- Persistent SQLite storage with automatic schema initialization
+- Offline-first; no account or network connection required
+- Windows, macOS and Linux build targets through Tauri
 
----
+## Technology
 
-## Installation
+| Layer | Stack |
+| --- | --- |
+| Desktop runtime | Tauri 2 |
+| UI | React 19 + TypeScript |
+| Styling | Custom CSS |
+| Icons | Lucide |
+| Native backend | Rust |
+| Local database | SQLite via rusqlite |
+| Build tooling | Vite + Cargo |
+
+## Development setup
 
 ### Prerequisites
 
-You need **Python 3.12.1** installed on your system.
+- Node.js 20.19+ or 22.12+
+- npm
+- Rust stable toolchain
+- Tauri platform prerequisites for your operating system
 
-### Steps
+On Windows, install the Microsoft C++ Build Tools and WebView2 Runtime. See the [Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/).
 
-1.  **Clone the repository**
-2.  **Install dependencies** using `pip`:
+### Install and run
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+npm install
+npm run tauri dev
+```
 
-### Requirements
+### Production build
 
-This project requires the following Python packages:
+```bash
+npm run tauri build
+```
 
-* `tk` (Usually included with Python, but listed for completeness)
-* `pillow` (For image handling/icon support)
+Installers and application bundles are generated under `src-tauri/target/release/bundle`.
 
----
+## Data location
 
-## Usage
+Taskflow creates `taskflow.sqlite` in the operating system's application data directory. The database is local to the current user account. Removing the application does not necessarily remove this data directory, so back it up before manually cleaning application data.
 
-Run the application task_manager_gui.exe
+## Project structure
 
-## Tutorial Screenshots
+```
+src/
+  App.tsx
+  main.tsx
+  styles.css
+src-tauri/
+  capabilities/
+  src/
+    lib.rs
+    main.rs
+  Cargo.toml
+  tauri.conf.json
+index.html
+package.json
+vite.config.ts
+```
 
-### Add a Task
-[![Add a Task](assets/tutorial_screenshots/images/FAQ_01-add_a_task.jpg)](assets/tutorial_screenshots/images/FAQ_01-add_a_task.jpg)
+## Roadmap
 
-### Mark a Task as Done
-[![Mark Done](assets/tutorial_screenshots/images/FAQ_02-mark_a_task_as_done.jpg)](assets/tutorial_screenshots/images/FAQ_02-mark_a_task_as_done.jpg)
+- [ ] Keyboard shortcuts and command palette
+- [ ] Recurring tasks and subtasks
+- [ ] Drag-and-drop ordering
+- [ ] Notifications and reminders
+- [ ] Import/export and automatic backups
+- [ ] Optional encrypted cross-device sync
+- [ ] System tray and launch-at-login
 
-### Delete a Task
-[![Delete Task](assets/tutorial_screenshots/images/FAQ_03-delete_a_task.jpg)](assets/tutorial_screenshots/images/FAQ_03-delete_a_task.jpg)
+## License
 
-### Refresh
-
-[![Refresh](assets/tutorial_screenshots/images/FAQ_04-refresh.jpg)](assets/tutorial_screenshots/images/FAQ_04-refresh.jpg)
+MIT. See [LICENSE](LICENSE).
