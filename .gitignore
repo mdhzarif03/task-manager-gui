@@ -1,57 +1,33 @@
-# -------------------------
-# Python ignores
-# -------------------------
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.pdb
-*.pkl
-*.log
-
-# Byte-compiled / optimized / DLL files
-*.dll
-*.so
-*.dylib
-
-# Virtual environments
-venv/
-env/
-.venv/
-
-# -------------------------
-# PyInstaller build outputs
-# -------------------------
-build/
+# Node
+node_modules/
 dist/
-*.spec
+.vite/
+*.local
 
-# Output EXE (optional to ignore)
-task_manager_gui.exe
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+src-tauri/.tauri/
 
-# -------------------------
-# App-generated files
-# -------------------------
-tasks.json
-
-# -------------------------
-# OS / IDE junk files
-# -------------------------
+# Editors and operating systems
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# VSCode
 .vscode/
-*.code-workspace
-
-# PyCharm
 .idea/
-
-# -------------------------
-# User backup / temp files
-# -------------------------
-*.tmp
-*.bak
 *.swp
-*.psd  # tutorial PSD (optional remove)
+*.tmp
+
+# Local data and secrets
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
+
+# Legacy Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
