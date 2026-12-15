@@ -15,7 +15,13 @@ type Task = {
 type View = "inbox" | "today" | "upcoming" | "completed";
 type Draft = { title: string; description: string; priority: Priority; project: string; due_date: string };
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 const prettyDate = (value: string | null) => {
   if (!value) return "No due date";
   const date = new Date(value + "T00:00:00");
@@ -64,6 +70,23 @@ function App() {
   }), [tasks, view, query, filter]);
 
   const openNew = () => { setEditing(null); setDraft(emptyDraft); setShowComposer(true); };
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target?.isContentEditable;
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        document.querySelector<HTMLInputElement>(".search-box input")?.focus();
+      } else if (!typing && !showComposer && event.key.toLowerCase() === "n") {
+        event.preventDefault();
+        openNew();
+      } else if (event.key === "Escape" && showComposer) {
+        setShowComposer(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showComposer]);
   const openEdit = (task: Task) => {
     setEditing(task);
     setDraft({title:task.title,description:task.description,priority:task.priority,project:task.project,due_date:task.due_date ?? ""});
@@ -120,7 +143,7 @@ function App() {
       <header className="topbar">
         <div className="breadcrumbs"><span>Workspace</span><span className="crumb-slash">/</span><strong>{title}</strong></div>
         <div className="top-actions">
-          <label className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search tasks..." /><kbd>⌘ K</kbd></label>
+          <label className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search tasks..." /><kbd>Ctrl K</kbd></label>
           <div className="local-status"><span/> Local</div>
         </div>
       </header>
